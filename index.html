@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piyush Rathod — Full-Stack &amp; AI Systems Engineer</title>
+<meta name="description" content="Piyush Rathod — Senior Java Full Stack & AI Developer. Distributed systems, microservices, and LLM-powered workflows.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #0A0E13;
+    --bg-elev: #10151C;
+    --surface: #131923;
+    --border: #212A35;
+    --text: #E9EEF3;
+    --text-dim: #8B97A5;
+    --text-faint: #59636F;
+    --accent: #34D399;
+    --accent-soft: rgba(52,211,153,0.12);
+    --accent-2: #F2B94A;
+    --radius: 10px;
+    --maxw: 1120px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection{ background: var(--accent-soft); color: var(--accent); }
+
+  h1,h2,h3{
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .mono{ font-family: 'JetBrains Mono', monospace; }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  section{ scroll-margin-top: 90px; }
+
+  /* subtle grid texture background */
+  .bg-grid{
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 10%, transparent 70%);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,14,19,0.75);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height: 68px;
+  }
+  .logo{
+    font-family:'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 15px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo .dot{
+    width:7px; height:7px; border-radius:50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .nav-links{
+    display:flex;
+    gap: 32px;
+    list-style:none;
+    margin:0; padding:0;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+  .nav-links a{ transition: color .15s ease; }
+  .nav-links a:hover{ color: var(--text); }
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .nav-cta:hover{ border-color: var(--accent); background: var(--accent-soft); }
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 96px 0 88px;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 64px;
+    align-items:center;
+  }
+  .status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(52,211,153,0.25);
+    padding: 6px 12px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .status-badge .pulse{
+    width:7px; height:7px; border-radius:50%;
+    background: var(--accent);
+    position:relative;
+  }
+  .status-badge .pulse::after{
+    content:'';
+    position:absolute; inset:-4px;
+    border-radius:50%;
+    border: 1px solid var(--accent);
+    animation: pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{ transform:scale(0.6); opacity: 0.8; }
+    100%{ transform:scale(2.2); opacity: 0; }
+  }
+  .hero h1{
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.08;
+    margin-bottom: 18px;
+  }
+  .hero h1 .accent{ color: var(--accent); }
+  .hero .role{
+    font-size: 19px;
+    color: var(--text-dim);
+    max-width: 520px;
+    margin-bottom: 28px;
+  }
+  .terminal{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-dim);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 32px;
+    max-width: 480px;
+  }
+  .terminal .prompt{ color: var(--accent); }
+  .terminal .line2{ color: var(--text); margin-top: 4px; }
+
+  .meta-row{
+    display:flex;
+    flex-wrap: wrap;
+    align-items:center;
+    gap: 18px;
+    margin-bottom: 34px;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+  .meta-row span{ display:inline-flex; align-items:center; gap:7px; }
+
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn-primary{
+    background: var(--accent);
+    color: #06120C;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); }
+  .btn-secondary{
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-secondary:hover{ border-color: var(--text-dim); transform: translateY(-2px); }
+
+  .stat-row{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 48px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+  .stat-row div{ border-left: 1px solid var(--border); padding-left: 16px; }
+  .stat-row div:first-child{ border-left: none; padding-left: 0; }
+  .stat-num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .stat-label{
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-top: 2px;
+  }
+
+  .hero-photo{
+    position: relative;
+    justify-self: center;
+  }
+  .photo-frame{
+    width: 320px;
+    height: 390px;
+    border-radius: 14px;
+    overflow:hidden;
+    border: 1px solid var(--border);
+    position: relative;
+    background: var(--surface);
+  }
+  .photo-frame img{
+    width:100%; height:100%; object-fit: cover;
+    filter: grayscale(15%) contrast(1.02);
+  }
+  .photo-tag{
+    position:absolute;
+    bottom: -16px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    display:flex; align-items:center; gap:7px;
+  }
+  .photo-tag .pulse-sm{
+    width:6px; height:6px; border-radius:50%; background: var(--accent);
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap: 14px;
+    margin-bottom: 44px;
+  }
+  .section-num{
+    font-family:'JetBrains Mono', monospace;
+    color: var(--text-faint);
+    font-size: 14px;
+  }
+  .section-head h2{
+    font-size: 30px;
+    font-weight: 700;
+  }
+  section .wrap{ padding: 88px 32px; }
+  .hero .wrap{ padding: 96px 32px 0; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{ display:flex; flex-direction:column; }
+  .tl-item{
+    display:grid;
+    grid-template-columns: 220px 1fr;
+    gap: 36px;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+  }
+  .tl-item:last-child{ border-bottom: 1px solid var(--border); }
+  .tl-dates{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-faint);
+    padding-top: 4px;
+  }
+  .tl-role{ font-size: 19px; font-weight: 600; margin-bottom: 2px; }
+  .tl-company{ color: var(--accent); font-size: 14.5px; margin-bottom: 16px; font-weight: 500; }
+  .tl-item ul{ margin:0; padding-left: 18px; color: var(--text-dim); font-size: 15px; }
+  .tl-item li{ margin-bottom: 9px; }
+  .tl-item li::marker{ color: var(--text-faint); }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .proj-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    display:flex;
+    flex-direction:column;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .proj-card:hover{ border-color: rgba(52,211,153,0.4); transform: translateY(-3px); }
+  .proj-card .proj-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text-faint);
+    margin-bottom: 14px;
+  }
+  .proj-card h3{ font-size: 18px; margin-bottom: 10px; }
+  .proj-card p{ color: var(--text-dim); font-size: 14px; margin-bottom: 18px; flex-grow:1; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom: 18px; }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 5px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  .proj-link{
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .proj-link:hover{ color: var(--accent); }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{ display:flex; flex-direction:column; gap: 28px; }
+  .skill-group{
+    display:grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .skill-group:last-child{ padding-bottom: 0; }
+  .skill-group-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-faint);
+    padding-top: 6px;
+  }
+  .pill-row{ display:flex; flex-wrap:wrap; gap:9px; }
+  .pill{
+    font-size: 13.5px;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .edu-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+  }
+  .edu-card .edu-date{ font-family:'JetBrains Mono', monospace; font-size: 11.5px; color: var(--text-faint); margin-bottom: 12px; }
+  .edu-card h3{ font-size: 17px; margin-bottom: 4px; }
+  .edu-card p{ color: var(--text-dim); font-size: 14px; margin: 0; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-band{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 56px;
+    text-align:center;
+  }
+  .contact-band h2{ font-size: 32px; margin-bottom: 12px; }
+  .contact-band p{ color: var(--text-dim); font-size: 16px; margin-bottom: 30px; }
+  .contact-links{ display:flex; gap: 14px; justify-content:center; flex-wrap:wrap; }
+
+  footer{
+    border-top: 1px solid var(--border);
+    padding: 32px;
+    text-align:center;
+    font-size: 13px;
+    color: var(--text-faint);
+    font-family:'JetBrains Mono', monospace;
+  }
+  footer a{ color: var(--text-dim); margin: 0 8px; }
+  footer a:hover{ color: var(--accent); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .hero .wrap{ grid-template-columns: 1fr; }
+    .hero-photo{ order:-1; margin-bottom: 12px; }
+    .photo-frame{ width: 220px; height: 268px; }
+    .hero h1{ font-size: 38px; }
+    .stat-row{ grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+    .stat-row div:nth-child(3){ border-left:none; padding-left:0; }
+    .nav-links{ display:none; }
+    .proj-grid{ grid-template-columns: 1fr; }
+    .tl-item{ grid-template-columns: 1fr; gap: 8px; }
+    .skill-group{ grid-template-columns: 1fr; gap: 12px; }
+    .edu-grid{ grid-template-columns: 1fr; }
+    .contact-band{ padding: 36px 22px; }
+    section .wrap{ padding: 64px 22px; }
+    .wrap{ padding: 0 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>Piyush&nbsp;Rathod</div>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="assets/Piyush_Rathod_Resume.pdf" target="_blank" rel="noopener">↓ Resume</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="status-badge"><span class="pulse"></span>Open to new opportunities</div>
+        <h1>Piyush Rathod builds<br>backend systems that <span class="accent">don't go down.</span></h1>
+        <p class="role">Java Full Stack &amp; AI Developer. I design distributed microservices and ship LLM-powered workflows into production &mdash; the kind of infrastructure teams stop noticing because it just works.</p>
+
+        <div class="terminal">
+          <div><span class="prompt">$</span> whoami</div>
+          <div class="line2">&gt; Full-Stack &amp; AI systems engineer · Java · Spring · Kafka · RAG pipelines</div>
+        </div>
+
+        <div class="meta-row">
+          <span>📍 United States</span>
+          <span>✉️ piyush17rathod@gmail.com</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:piyush17rathod@gmail.com">Get in touch</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/piyush-p-rathod/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/PiyushPRathod" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+
+        <div class="stat-row">
+          <div><div class="stat-num">30%</div><div class="stat-label">Latency reduced on agentic AI workflows</div></div>
+          <div><div class="stat-num">25%</div><div class="stat-label">Data flow improved across platforms</div></div>
+          <div><div class="stat-num">8+</div><div class="stat-label">LLM-integrated APIs shipped</div></div>
+          <div><div class="stat-num">3+</div><div class="stat-label">Years building production systems</div></div>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <img src="assets/profile.jpeg" alt="Portrait of Piyush Rathod">
+        </div>
+        <div class="photo-tag"><span class="pulse-sm"></span>status: available</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num mono">01</span><h2>Experience</h2></div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dates">Jan 2026 — Present</div>
+          <div>
+            <div class="tl-role">Software Developer Engineer</div>
+            <div class="tl-company">Quest Consulting LLC</div>
+            <ul>
+              <li>Built production agentic AI workflows using prompt engineering and embeddings pipelines, reducing latency by 30% for 5+ agents and 1K+ requests.</li>
+              <li>Designed 8+ developer-facing APIs integrating LLMs, retrieval-augmented generation, and frontend systems, improving data flow by 25% across 3 platforms.</li>
+              <li>Developed 10+ real-time automation workflows for task execution and tool invocation via n8n, improving speed 40% and saving 3 hrs/day.</li>
+              <li>Built a DGX-Spark playbook for LLM deployment and inference tuning using Ollama, vLLM, TensorRT-LLM, and CUDA, streamlining the deployment workflow.</li>
+              <li>Improved reliability and answer quality through retrieval tuning, logging, evaluations, and feedback loops, boosting performance 35%.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dates">Jan 2025 — Jan 2026</div>
+          <div>
+            <div class="tl-role">Software Developer</div>
+            <div class="tl-company">SUNY Binghamton</div>
+            <ul>
+              <li>Developed and maintained Java-based RESTful APIs with Postgres support to power scalable academic workflows and robust back-end integration.</li>
+              <li>Engineered multithreaded daemon scripts with Bash and Unix-based systems for real-time monitoring and anomaly detection, improving system reliability and reducing incident response time.</li>
+              <li>Deployed and managed automated data processing pipelines on AWS (EC2 and S3) with Docker, reducing manual interventions by 40% while enhancing data consistency.</li>
+              <li>Collaborated with cross-functional academic and IT teams to refine Angular-based front-end interfaces, leading design reviews and upholding code quality.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dates">Aug 2021 — Jan 2023</div>
+          <div>
+            <div class="tl-role">Software Engineer 1</div>
+            <div class="tl-company">Vodafone Italia</div>
+            <ul>
+              <li>Designed and deployed fault-tolerant microservices and distributed RESTful APIs using Java Spring Boot, Shell scripting on Linux, and Kafka, enabling faster issue detection.</li>
+              <li>Refactored complex SQL operations and file-system batch jobs with optimized data structures, achieving 28% faster response times.</li>
+              <li>Integrated CI/CD pipelines on GCP using Jenkins and GitHub with automated JUnit testing, reducing release errors by 30%.</li>
+              <li>Collaborated with SRE teams to build monitoring dashboards with Grafana and automated log pipelines, shortening incident response times.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num mono">02</span><h2>Projects</h2></div>
+
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-date">NOV 2025 — DEC 2025</div>
+          <h3>Server Health Auto-Healing Monitor</h3>
+          <p>A Python SRE automation tool that watches CPU, memory, and disk usage on Linux servers and auto-restarts failed services without manual intervention.</p>
+          <div class="tag-row">
+            <span class="tag">Python</span><span class="tag">Linux</span><span class="tag">Cron</span><span class="tag">SRE</span>
+          </div>
+          <a class="proj-link" href="https://github.com/PiyushPRathod/linux-server-health-autoheal" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-date">JAN 2026 — MAR 2026</div>
+          <h3>E-Commerce Order Processing</h3>
+          <p>Event-driven microservices architecture with Spring Boot and Kafka, letting Order, Stock, and Email services communicate asynchronously at scale.</p>
+          <div class="tag-row">
+            <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">Docker</span><span class="tag">Azure</span>
+          </div>
+          <a class="proj-link" href="https://github.com/PiyushPRathod/kafka-microservices-demo" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-date">JUN 2024 — SEP 2024</div>
+          <h3>Grading System Dashboard</h3>
+          <p>A full-stack academic grading system with role-based admin access and a centralized dashboard for managing student records and grades.</p>
+          <div class="tag-row">
+            <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span><span class="tag">jQuery</span>
+          </div>
+          <a class="proj-link" href="https://github.com/PiyushPRathod/Grading-System-Dashboard" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num mono">03</span><h2>Skills</h2></div>
+
+      <div class="skill-groups">
+        <div class="skill-group">
+          <div class="skill-group-label">// languages</div>
+          <div class="pill-row">
+            <span class="pill">Java</span><span class="pill">C++</span><span class="pill">Python</span><span class="pill">C#</span><span class="pill">JavaScript</span><span class="pill">Shell Scripting</span><span class="pill">Unix/Linux</span><span class="pill">HTML/CSS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">// frameworks &amp; ML/NLP</div>
+          <div class="pill-row">
+            <span class="pill">Flask</span><span class="pill">React</span><span class="pill">Angular</span><span class="pill">Node.js</span><span class="pill">Qt/QML</span><span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">OpenAI</span><span class="pill">Hugging Face</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">// databases</div>
+          <div class="pill-row">
+            <span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">SQL Server</span><span class="pill">Oracle</span><span class="pill">SingleStore</span><span class="pill">MongoDB</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">// cloud &amp; devops</div>
+          <div class="pill-row">
+            <span class="pill">GCP</span><span class="pill">AWS</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">Grafana</span><span class="pill">Jenkins</span><span class="pill">GitHub</span><span class="pill">Apache Spark</span><span class="pill">Gradle</span><span class="pill">JUnit</span><span class="pill">CI/CD</span><span class="pill">Kafka</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num mono">04</span><h2>Education</h2></div>
+
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-date">JAN 2023 — DEC 2024</div>
+          <h3>M.S., Computer Science</h3>
+          <p>State University of New York at Binghamton — Binghamton, NY</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-date">JUN 2017 — MAY 2021</div>
+          <h3>B.Tech, Computer Science</h3>
+          <p>VIT University — India</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-band">
+        <h2>Let's talk.</h2>
+        <p>Open to Senior Java Full Stack and AI Engineering roles across the United States.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:piyush17rathod@gmail.com">✉️ piyush17rathod@gmail.com</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/piyush-p-rathod/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/PiyushPRathod" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Piyush Rathod. Built with intent, not a template.
+  <br style="display:none">
+  <a href="https://www.linkedin.com/in/piyush-p-rathod/" target="_blank" rel="noopener">LinkedIn</a>·
+  <a href="https://github.com/PiyushPRathod" target="_blank" rel="noopener">GitHub</a>·
+  <a href="mailto:piyush17rathod@gmail.com">Email</a>
+</footer>
+
+</body>
+</html>
