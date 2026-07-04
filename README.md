@@ -2,7 +2,7 @@
 
 Personal portfolio site. Built to support job applications for Senior Java Full Stack / AI Engineering roles.
 
-**Live site:** [add your deployed URL here once you deploy it]
+**Live site:** https://piyushprathod.github.io/
 
 ## What's on it
 
