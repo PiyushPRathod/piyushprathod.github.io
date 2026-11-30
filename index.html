@@ -321,8 +321,6 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
   }
-  .proj-group-label{ font-size: 13px; color: var(--text-faint); margin: 40px 0 16px; }
-  .section-head + .proj-group-label{ margin-top: 0; }
   .proj-card{
     background: var(--surface);
     border: 1px solid var(--border);
@@ -422,6 +420,29 @@
   footer a{ color: var(--text-dim); margin: 0 8px; }
   footer a:hover{ color: var(--accent); }
 
+  /* ---------- PIPELINE ---------- */
+  .pipe{ display:flex; flex-wrap:wrap; row-gap:12px; margin-bottom:24px; }
+  .pipe-step{ display:flex; align-items:center; flex:1 1 180px; }
+  .pipe-step button{ flex:1; min-height:84px; cursor:pointer; border-radius:var(--radius); border:1px solid var(--border); background:var(--surface); color:var(--text); font:500 13px 'JetBrains Mono', monospace; padding:12px; }
+  .pipe-step button[aria-pressed="true"]{ border-color:var(--accent); background:var(--accent-soft); }
+  .pipe-step:not(:last-child)::after{ content:''; width:24px; height:2px; background:linear-gradient(90deg,var(--accent) 50%,transparent 50%) 0 0/12px 2px; animation:flow 1s linear infinite; }
+  @keyframes flow{ to{ background-position:24px 0; } }
+  .pipe-panel{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px; }
+  .pipe-panel + .pipe-panel{ margin-top:12px; }
+  .js .pipe-panel + .pipe-panel{ margin-top:0; }
+  .pipe-panel h3{ font-size:21px; margin-bottom:8px; }
+  .pipe-panel p{ color:var(--text-dim); margin:0 0 12px; }
+  .pipe-proof{ font:13px 'JetBrains Mono', monospace; color:var(--accent-2); }
+  .pipe-note{ color:var(--text-dim); font-size:14px; margin:-24px 0 24px; }
+
+  /* ---------- PROJECT FILTERS ---------- */
+  .filters{ display:none; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+  .js .filters{ display:flex; }
+  .filters button{ min-height:44px; padding:0 18px; cursor:pointer; border-radius:100px; border:1px solid var(--border); background:var(--surface); color:var(--text); font:13px 'JetBrains Mono', monospace; }
+  .filters button[aria-pressed="true"]{ border-color:var(--accent); background:var(--accent-soft); }
+  .filter-count{ color:var(--text-dim); font-size:14px; margin:0 0 18px; }
+  .proj-card[hidden], .pipe-panel[hidden]{ display:none; }
+
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 860px){
     .hero .wrap{ grid-template-columns: 1fr; }
@@ -432,6 +453,8 @@
     .stat-row div:nth-child(3){ border-left:none; padding-left:0; }
     .nav-links{ display:none; }
     .proj-grid{ grid-template-columns: 1fr; }
+    .pipe-step{ flex-basis:100%; }
+    .pipe-step::after{ display:none; }
     .tl-item{ grid-template-columns: 1fr; gap: 8px; }
     .skill-group{ grid-template-columns: 1fr; gap: 12px; }
     .edu-grid{ grid-template-columns: 1fr; }
@@ -458,6 +481,7 @@
   <nav class="wrap">
     <div class="logo"><span class="dot"></span>Piyush&nbsp;Rathod</div>
     <ul class="nav-links">
+      <li><a href="#pipeline">How I work</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -511,10 +535,32 @@
     </div>
   </section>
 
+  <!-- HOW I WORK -->
+  <section id="pipeline">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num mono">01</span><h2>How I work</h2></div>
+      <p class="pipe-note">Examples from my last two roles. Select a step.</p>
+      <div class="pipe">
+        <div class="pipe-step"><button type="button" data-step="0" aria-pressed="true">1. Requirements</button></div>
+        <div class="pipe-step"><button type="button" data-step="1" aria-pressed="false">2. Agent</button></div>
+        <div class="pipe-step"><button type="button" data-step="2" aria-pressed="false">3. Automation</button></div>
+        <div class="pipe-step"><button type="button" data-step="3" aria-pressed="false">4. Deploy</button></div>
+        <div class="pipe-step"><button type="button" data-step="4" aria-pressed="false">5. Monitor</button></div>
+      </div>
+      <div aria-live="polite">
+      <div class="pipe-panel" data-panel="0"><h3>From idea to prototype</h3><p>Took customer requirements from idea to prototype to production, worked directly with engineers and trained their staff.</p><div class="pipe-proof">OXmaint Inc.</div></div>
+      <div class="pipe-panel" data-panel="1"><h3>An agent that takes real actions</h3><p>Wrote the prompts, reasoning steps and tool calls for a customer agent that acts in Odoo CRM.</p><div class="pipe-proof">OXmaint Inc.</div></div>
+      <div class="pipe-panel" data-panel="2"><h3>Real-time workflows with n8n</h3><p>Developed 10+ real-time automation workflows for task execution and tool invocation.</p><div class="pipe-proof">Quest Consulting · 40% faster, 3 hrs/day saved</div></div>
+      <div class="pipe-panel" data-panel="3"><h3>Model deployment and tuning</h3><p>Built a DGX Spark playbook for LLM deployment and inference tuning with Ollama, vLLM, TensorRT-LLM and CUDA.</p><div class="pipe-proof">Quest Consulting</div></div>
+      <div class="pipe-panel" data-panel="4"><h3>Logs, alerts and dashboards</h3><p>Added logging and alerts, and built dashboards tracking agent success rate, usage and business KPIs.</p><div class="pipe-proof">OXmaint Inc.</div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- EXPERIENCE -->
   <section id="experience">
     <div class="wrap">
-      <div class="section-head"><span class="section-num mono">01</span><h2>Experience</h2></div>
+      <div class="section-head"><span class="section-num mono">02</span><h2>Experience</h2></div>
 
       <div class="timeline">
         <div class="tl-item">
@@ -581,11 +627,22 @@
   <!-- PROJECTS -->
   <section id="projects">
     <div class="wrap">
-      <div class="section-head"><span class="section-num mono">02</span><h2>Projects</h2></div>
+      <div class="section-head"><span class="section-num mono">03</span><h2>Projects</h2></div>
 
-      <div class="proj-group-label mono">// featured</div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="featured" aria-pressed="true">Featured</button>
+        <button type="button" data-filter="all" aria-pressed="false">All</button>
+        <button type="button" data-filter="ai" aria-pressed="false">AI</button>
+        <button type="button" data-filter="python" aria-pressed="false">Python</button>
+        <button type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
+        <button type="button" data-filter="devops" aria-pressed="false">DevOps</button>
+        <button type="button" data-filter="java" aria-pressed="false">Java</button>
+        <button type="button" data-filter="web" aria-pressed="false">Web</button>
+        <button type="button" data-filter="coursework" aria-pressed="false">Coursework</button>
+      </div>
+      <p class="filter-count" role="status"></p>
       <div class="proj-grid">
-        <div class="proj-card">
+        <div class="proj-card" data-tags="featured ai python">
           <div class="proj-date">AI AGENTS</div>
           <h3>Multi-Agent Orchestrator</h3>
           <p>A router agent picks which specialist (research or summarizer) should handle each request. A learning project on Microsoft Foundry.</p>
@@ -595,7 +652,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/Foundry-Multi-Agent-Orchestrator" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card" data-tags="featured ai python cloud">
           <div class="proj-date">AI AGENTS</div>
           <h3>Computing History Agent</h3>
           <p>An agent that answers computing-history questions through a CLI or Flask web app, using the OpenAI Responses API and Entra ID sign-in. A learning project.</p>
@@ -605,7 +662,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/Foundry-Computing-History-Agent" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card" data-tags="featured python devops">
           <div class="proj-date">NOV 2025 — DEC 2025</div>
           <h3>Server Health Auto-Healing Monitor</h3>
           <p>A Python tool that checks CPU, memory and disk on Linux, restarts a failed service through systemctl, and keeps rotating incident logs. Runs on cron.</p>
@@ -615,7 +672,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/linux-server-health-autoheal" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card" data-tags="featured cloud devops">
           <div class="proj-date">INFRASTRUCTURE</div>
           <h3>AWS Infrastructure with Terraform</h3>
           <p>Provisions an EC2 instance and security group with Terraform, then installs and starts Nginx through a user-data script.</p>
@@ -625,7 +682,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/aws-infra-terraform-monitoring" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card" data-tags="featured java">
           <div class="proj-date">JAN 2026 — MAR 2026</div>
           <h3>E-Commerce Order Processing</h3>
           <p>Order events published to Kafka and consumed independently by Stock and Email services. Based on Java Guides example code.</p>
@@ -635,7 +692,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/kafka-microservices-demo" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card" data-tags="featured python">
           <div class="proj-date">ALGORITHMS</div>
           <h3>Python Maze Solver</h3>
           <p>Turns a binary maze file into a weighted graph, finds the shortest paths with NetworkX and renders the result as SVG.</p>
@@ -645,10 +702,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/Python-Maze-Solver" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-      </div>
-      <div class="proj-group-label mono">// more projects</div>
-      <div class="proj-grid">
-        <div class="proj-card">
+        <div class="proj-card" data-tags="web">
           <div class="proj-date">WEB APP</div>
           <h3>Grading System Dashboard</h3>
           <p>Academic grading system with an admin panel for managing students, subjects and grade records.</p>
@@ -658,7 +712,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/Grading-System-Dashboard" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card" data-tags="ai python">
           <div class="proj-date">DATA &amp; GENAI</div>
           <h3>GenAI Data Projects</h3>
           <p>Notebooks covering LLM-assisted data cleaning and analysis, plus resume search using vector embeddings.</p>
@@ -668,7 +722,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/GenAI-A-New-Learning" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card" data-tags="python">
           <div class="proj-date">TEAM PROJECT</div>
           <h3>Political Trends on Social Media</h3>
           <p>Collects Reddit and 4chan posts to analyze political trends, sentiment and hate speech.</p>
@@ -678,7 +732,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/Analysis-of-Political-Trends-on-Social-Media" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card" data-tags="cloud web">
           <div class="proj-date">TEAM PROJECT</div>
           <h3>IoT Light Control</h3>
           <p>Remote and voice control of a light bulb from a web app, using a NodeMCU board and Google Cloud.</p>
@@ -688,7 +742,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/Let-s-control-our-Lights" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card" data-tags="cloud devops python web coursework">
           <div class="proj-date">COURSEWORK</div>
           <h3>Chat Server on Kubernetes</h3>
           <p>Deploys a Flask chat server and MongoDB natively, in Docker containers and on Minikube.</p>
@@ -698,10 +752,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/Chat-Server-using-Microservices-in-Cloud-Computing" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-      </div>
-      <div class="proj-group-label mono">// coursework</div>
-      <div class="proj-grid">
-        <div class="proj-card">
+        <div class="proj-card" data-tags="coursework">
           <div class="proj-date">COURSEWORK</div>
           <h3>Operating Systems</h3>
           <p>A shell, a TLB simulation and thread synchronization problems.</p>
@@ -711,7 +762,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/Operating-Systems" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card" data-tags="coursework">
           <div class="proj-date">COURSEWORK</div>
           <h3>Programming Languages</h3>
           <p>Assignments in four functional, logic and concurrent languages.</p>
@@ -721,7 +772,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/Programming-Languages" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card" data-tags="python web coursework">
           <div class="proj-date">ONLINE COURSE</div>
           <h3>Movie Database API</h3>
           <p>Code from an Educative course on building a movie app with the TMDB API.</p>
@@ -730,7 +781,6 @@
           </div>
           <a class="proj-link" href="https://github.com/PiyushPRathod/Movie-Database-API-in-Python" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
-
       </div>
     </div>
   </section>
@@ -738,7 +788,7 @@
   <!-- SKILLS -->
   <section id="skills">
     <div class="wrap">
-      <div class="section-head"><span class="section-num mono">03</span><h2>Skills</h2></div>
+      <div class="section-head"><span class="section-num mono">04</span><h2>Skills</h2></div>
 
       <div class="skill-groups">
         <div class="skill-group">
@@ -772,7 +822,7 @@
   <!-- EDUCATION -->
   <section id="education">
     <div class="wrap">
-      <div class="section-head"><span class="section-num mono">04</span><h2>Education</h2></div>
+      <div class="section-head"><span class="section-num mono">05</span><h2>Education</h2></div>
 
       <div class="edu-grid">
         <div class="edu-card">
@@ -813,6 +863,37 @@
   <a href="https://github.com/PiyushPRathod" target="_blank" rel="noopener">GitHub</a>·
   <a href="mailto:piyush17rathod@gmail.com">Email</a>
 </footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  const all = (q) => Array.from(document.querySelectorAll(q));
+  const press = (list, on) => list.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+
+  const steps = all('[data-step]'), panels = all('[data-panel]');
+  function showStep(b){
+    press(steps, b);
+    panels.forEach(p => p.hidden = p.dataset.panel !== b.dataset.step);
+  }
+  steps.forEach(b => b.addEventListener('click', () => showStep(b)));
+  showStep(steps[0]);
+
+  const filters = all('[data-filter]'), cards = all('.proj-card');
+  const count = document.querySelector('.filter-count');
+  function filter(b){
+    press(filters, b);
+    const f = b.dataset.filter;
+    let n = 0;
+    cards.forEach(c => {
+      c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f);
+      if(!c.hidden) n++;
+    });
+    count.textContent = 'Showing ' + n + ' of ' + cards.length + ' projects';
+  }
+  filters.forEach(b => b.addEventListener('click', () => filter(b)));
+  filter(filters[0]);
+})();
+</script>
 
 </body>
 </html>
