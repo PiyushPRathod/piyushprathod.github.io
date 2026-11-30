@@ -1,13 +1,13 @@
 # Piyush Rathod — Portfolio
 
-Personal portfolio site. Built to support job applications for Senior Java Full Stack / AI Engineering roles.
+Personal portfolio site. Built to support job applications for Forward Deployed / AI / Software Engineering roles.
 
 **Live site:** https://piyushprathod.github.io/
 
 ## What's on it
 
 - Summary and current status (open to work)
-- Work experience — Quest Consulting, SUNY Binghamton, Vodafone Italia
+- Work experience — OXmaint, Quest Consulting, SUNY Binghamton, Vodafone Italia
 - Projects — with links to the actual GitHub repos
 - Skills, grouped by category
 - Education
@@ -26,7 +26,7 @@ Personal portfolio site. Built to support job applications for Senior Java Full 
 portfolio/
 ├── index.html                        # entire site — markup, styles, and script in one file
 ├── assets/
-│   ├── profile.jpg                   # profile photo
+│   ├── profile.jpeg                  # profile photo
 │   └── Piyush_Rathod_Resume.pdf      # downloadable resume
 └── README.md
 ```
