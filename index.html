@@ -358,6 +358,7 @@
     gap:6px;
   }
   .proj-link:hover{ color: var(--accent); }
+  .proj-links{ display:flex; gap:20px; flex-wrap:wrap; }
 
   /* ---------- SKILLS ---------- */
   .skill-groups{ display:flex; flex-direction:column; gap: 28px; }
@@ -642,6 +643,19 @@
       </div>
       <p class="filter-count" role="status"></p>
       <div class="proj-grid">
+        <div class="proj-card" data-tags="featured python web cloud">
+          <div class="proj-date">FULL-STACK · LIVE DEMO</div>
+          <h3>File Vault</h3>
+          <p>Users register, log in and upload files, and can only see and download their own. Flask API, React frontend, tests for access control. Demo data resets regularly.</p>
+          <div class="tag-row">
+            <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">React</span><span class="tag">SQLite</span><span class="tag">Docker</span>
+          </div>
+          <div class="proj-links">
+            <a class="proj-link" href="https://file-vault-1-frontend.onrender.com" target="_blank" rel="noopener">Live demo ↗</a>
+            <a class="proj-link" href="https://github.com/PiyushPRathod/File-Vault" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
         <div class="proj-card" data-tags="featured ai python">
           <div class="proj-date">AI AGENTS</div>
           <h3>Multi-Agent Orchestrator</h3>
@@ -692,7 +706,7 @@
           <a class="proj-link" href="https://github.com/PiyushPRathod/kafka-microservices-demo" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
 
-        <div class="proj-card" data-tags="featured python">
+        <div class="proj-card" data-tags="python">
           <div class="proj-date">ALGORITHMS</div>
           <h3>Python Maze Solver</h3>
           <p>Turns a binary maze file into a weighted graph, finds the shortest paths with NetworkX and renders the result as SVG.</p>
